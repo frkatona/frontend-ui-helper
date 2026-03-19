@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Pattern Field Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow--one" aria-hidden="true"></div>
+    <div class="page-glow page-glow--two" aria-hidden="true"></div>
+
+    <header class="hero" data-reveal>
+      <div class="hero__copy">
+        <p class="eyebrow">Frontend naming field guide</p>
+        <h1>UI patterns that sound alike, but solve different problems.</h1>
+        <p class="hero__lede">
+          When terms like card, modal, drawer, window, and panel blur together,
+          these four questions usually separate them: Is it persistent or
+          temporary? Anchored or freestanding? Light or interruptive? Utility or
+          mostly style?
+        </p>
+
+        <div class="hero__legend">
+          <span>Persistent vs temporary</span>
+          <span>Anchored vs freestanding</span>
+          <span>Dense vs lightweight</span>
+          <span>Utility vs style</span>
+        </div>
+
+        <nav class="jump-links" aria-label="Section links">
+          <a href="#surfaces">Surfaces</a>
+          <a href="#floating-ui">Floating UI</a>
+          <a href="#navigation">Navigation</a>
+          <a href="#workspace">Workspace</a>
+          <a href="#choices">Choices</a>
+          <a href="#status">Status</a>
+          <a href="#views">Views</a>
+        </nav>
+      </div>
+
+      <aside class="hero__rules" aria-label="Quick heuristics">
+        <article class="rule-card" data-reveal>
+          <p class="rule-card__eyebrow">Need a must-decide interruption?</p>
+          <p class="rule-card__copy">
+            Start with a <strong>dialog</strong>, then decide whether it truly
+            needs to be <strong>modal</strong>.
+          </p>
+        </article>
+        <article class="rule-card" data-reveal>
+          <p class="rule-card__eyebrow">Attached to a trigger?</p>
+          <p class="rule-card__copy">
+            Reach for <strong>popover</strong>, <strong>tooltip</strong>, or
+            <strong>menu</strong> before you jump to a modal.
+          </p>
+        </article>
+        <article class="rule-card" data-reveal>
+          <p class="rule-card__eyebrow">Always visible in the layout?</p>
+          <p class="rule-card__copy">
+            Think <strong>card</strong>, <strong>panel</strong>, or
+            <strong>sidebar</strong>; those are layout surfaces, not overlays.
+          </p>
+        </article>
+        <article class="rule-card" data-reveal>
+          <p class="rule-card__eyebrow">Choosing between peer sections?</p>
+          <p class="rule-card__copy">
+            Use <strong>tabs</strong> or a
+            <strong>segmented control</strong>; choose
+            <strong>accordion</strong> only when vertical scanning matters.
+          </p>
+        </article>
+      </aside>
+    </header>
+
+    <main class="page-shell">
+      <section class="section" id="surfaces">
+        <div class="section__header" data-reveal>
+          <p class="eyebrow">Surfaces</p>
+          <h2>Card, panel, tile, window</h2>
+          <p>
+            These all contain content. The useful distinction is whether the
+            surface stands alone, belongs to the current layout, or behaves like
+            its own little workspace.
+          </p>
+        </div>
+
+        <div class="pattern-grid">
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Standalone surface</p>
+                <h3>Card</h3>
+              </div>
+              <span class="pattern-tag">Modular</span>
+            </div>
+            <p>
+              A self-contained content block that can move around a page without
+              losing meaning.
+            </p>
+            <p class="tradeoff">
+              Great for summaries and dashboards, but weak for dense,
+              always-open tooling.
+            </p>
+            <div class="demo">
+              <div class="mini-card">
+                <span class="mini-pill">Weekly</span>
+                <strong>Conversion snapshot</strong>
+                <p>42.8% completion rate, +12.4% WoW</p>
+                <button type="button" class="ghost-button">View detail</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Layout region</p>
+                <h3>Panel</h3>
+              </div>
+              <span class="pattern-tag">Context-bound</span>
+            </div>
+            <p>
+              A section of the current interface, often used for filters,
+              inspectors, properties, or supporting details.
+            </p>
+            <p class="tradeoff">
+              Keeps related controls visible, but feels heavy if the content
+              could just be a simple card.
+            </p>
+            <div class="demo">
+              <div class="mini-panel">
+                <div class="mini-panel__canvas"></div>
+                <aside class="mini-panel__rail">
+                  <span>Filters</span>
+                  <span>Revenue</span>
+                  <span>Retention</span>
+                  <span>Region</span>
+                </aside>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Grid unit</p>
+                <h3>Tile</h3>
+              </div>
+              <span class="pattern-tag">Mostly stylistic</span>
+            </div>
+            <p>
+              A compact visual unit, usually in a grid. Compared with a card,
+              the difference is often mostly stylistic or selection-focused.
+            </p>
+            <p class="tradeoff">
+              Good when visual rhythm matters more than deep content or heavy
+              actions.
+            </p>
+            <div class="demo">
+              <div class="tile-grid">
+                <button type="button" class="tile">Docs</button>
+                <button type="button" class="tile">Media</button>
+                <button type="button" class="tile">Tasks</button>
+                <button type="button" class="tile">Notes</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Desktop metaphor</p>
+                <h3>Window</h3>
+              </div>
+              <span class="pattern-tag">Independent</span>
+            </div>
+            <p>
+              A floating container with its own chrome, title bar, and controls,
+              treated like a separate working surface.
+            </p>
+            <p class="tradeoff">
+              Strong for power-user multitasking, but it adds more chrome and
+              coordination cost than a normal panel.
+            </p>
+            <div class="demo">
+              <div class="mini-window">
+                <div class="mini-window__bar">
+                  <span class="window-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                  <span>Inspector</span>
+                </div>
+                <div class="mini-window__body">
+                  <div class="mini-window__line"></div>
+                  <div class="mini-window__line mini-window__line--short"></div>
+                  <div class="mini-window__panel"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="floating-ui">
+        <div class="section__header" data-reveal>
+          <p class="eyebrow">Floating UI</p>
+          <h2>Dialog, modal, popover, tooltip, toast</h2>
+          <p>
+            These all appear above the page. The core tradeoff is interruption:
+            the more attention a pattern demands, the more carefully it should
+            be used.
+          </p>
+        </div>
+
+        <div class="pattern-grid">
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Focused conversation</p>
+                <h3>Dialog</h3>
+              </div>
+              <span class="pattern-tag">Surface category</span>
+            </div>
+            <p>
+              A focused task or conversation surface. Modal is a behavior; dialog
+              is the kind of UI.
+            </p>
+            <p class="tradeoff">
+              Useful when a task deserves separation, but the real decision is
+              whether the background must be blocked.
+            </p>
+            <div class="demo">
+              <div class="dialog-sample">
+                <h4>Rename workspace</h4>
+                <label class="field">
+                  <span>Name</span>
+                  <input type="text" value="Q2 Planning" readonly />
+                </label>
+                <div class="dialog-sample__actions">
+                  <button type="button" class="ghost-button">Cancel</button>
+                  <button type="button" class="solid-button">Save</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Blocking dialog</p>
+                <h3>Modal</h3>
+              </div>
+              <span class="pattern-tag">Interruptive</span>
+            </div>
+            <p>
+              A dialog that disables interaction with the page behind it until
+              the user resolves or dismisses it.
+            </p>
+            <p class="tradeoff">
+              Best for confirmations and critical branching points, but expensive
+              because it interrupts flow.
+            </p>
+            <div class="demo demo--center">
+              <button type="button" class="solid-button" data-open="modal-demo">
+                Open modal demo
+              </button>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Anchored rich content</p>
+                <h3>Popover</h3>
+              </div>
+              <span class="pattern-tag">Contextual</span>
+            </div>
+            <p>
+              A lightweight surface anchored to a trigger, used for contextual
+              options or rich supporting content.
+            </p>
+            <p class="tradeoff">
+              Keeps people in context, but gets awkward if it grows too large or
+              must support long workflows.
+            </p>
+            <div class="demo demo--center">
+              <div class="anchored-demo">
+                <button
+                  type="button"
+                  class="solid-button"
+                  data-float-toggle="popover-panel"
+                  aria-expanded="false"
+                >
+                  Toggle popover
+                </button>
+                <div class="anchored-float anchored-float--wide" id="popover-panel" hidden>
+                  <p class="anchored-float__title">Quick actions</p>
+                  <p>Use a popover when the content belongs to this button.</p>
+                  <div class="inline-chips">
+                    <span>Edit labels</span>
+                    <span>Set due date</span>
+                    <span>Assign owner</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Tiny clarification</p>
+                <h3>Tooltip</h3>
+              </div>
+              <span class="pattern-tag">Ephemeral</span>
+            </div>
+            <p>
+              A brief label or hint shown on hover or focus, usually for terms,
+              icons, or abbreviations.
+            </p>
+            <p class="tradeoff">
+              Perfect for short clarification, but not for primary actions or
+              essential instructions.
+            </p>
+            <div class="demo demo--center">
+              <button type="button" class="tooltip-trigger">
+                ?
+                <span class="tooltip-bubble">Use tooltips for tiny hints.</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Transient feedback</p>
+                <h3>Toast</h3>
+              </div>
+              <span class="pattern-tag">Non-blocking</span>
+            </div>
+            <p>
+              A short-lived message that confirms background activity or minor
+              status changes.
+            </p>
+            <p class="tradeoff">
+              Very low interruption, but easy to miss, so keep critical actions
+              somewhere more persistent.
+            </p>
+            <div class="demo demo--center">
+              <button type="button" class="solid-button" data-show-toast>
+                Show toast demo
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section" id="navigation">
+        <div class="section__header" data-reveal>
+          <p class="eyebrow">Navigation & flow</p>
+          <h2>Tabs, segmented control, accordion, stepper</h2>
+          <p>
+            These all divide content. Choose based on whether the sections are
+            peers, compact modes, collapsible blocks, or an ordered journey.
+          </p>
+        </div>
+
+        <div class="pattern-grid">
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Peer views</p>
+                <h3>Tabs</h3>
+              </div>
+              <span class="pattern-tag">Quick switching</span>
+            </div>
+            <p>
+              A set of sibling views where only one panel is shown at a time.
+            </p>
+            <p class="tradeoff">
+              Excellent for fast comparison between peers, but clumsy when labels
+              are long or numerous.
+            </p>
+            <div class="demo">
+              <div class="tabs-demo" data-tabs>
+                <div class="tabs-demo__controls" role="tablist" aria-label="Tabs demo">
+                  <button type="button" class="tab-button is-active" data-tab="overview" aria-selected="true">
+                    Overview
+                  </button>
+                  <button type="button" class="tab-button" data-tab="signals" aria-selected="false">
+                    Signals
+                  </button>
+                  <button type="button" class="tab-button" data-tab="forecast" aria-selected="false">
+                    Forecast
+                  </button>
+                </div>
+                <div class="tab-panel is-active" data-tab-panel="overview">
+                  Strong when each section is a peer view of the same object.
+                </div>
+                <div class="tab-panel" data-tab-panel="signals" hidden>
+                  Easy to hop between views without expanding and collapsing content.
+                </div>
+                <div class="tab-panel" data-tab-panel="forecast" hidden>
+                  Harder to use once labels wrap or you have many panels.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Compact mode switch</p>
+                <h3>Segmented control</h3>
+              </div>
+              <span class="pattern-tag">Often stylistic</span>
+            </div>
+            <p>
+              A tight group of mutually exclusive options, usually for very short
+              labels and only a few choices.
+            </p>
+            <p class="tradeoff">
+              Mostly a smaller cousin of tabs; better for short modes than for
+              full navigation.
+            </p>
+            <div class="demo">
+              <div class="segmented">
+                <button type="button" class="is-active">Day</button>
+                <button type="button">Week</button>
+                <button type="button">Month</button>
+              </div>
+              <div class="mini-chart" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Collapsible stack</p>
+                <h3>Accordion</h3>
+              </div>
+              <span class="pattern-tag">Vertical scanning</span>
+            </div>
+            <p>
+              A stack of expandable sections, good when users may scan many
+              headings before choosing one.
+            </p>
+            <p class="tradeoff">
+              Nice for long pages and FAQs, but worse than tabs for quick
+              back-and-forth comparison.
+            </p>
+            <div class="demo">
+              <div class="accordion-demo">
+                <details open>
+                  <summary>Billing details</summary>
+                  <p>Good when people browse a long vertical list of topics.</p>
+                </details>
+                <details>
+                  <summary>Permissions</summary>
+                  <p>Each section takes space only when it is needed.</p>
+                </details>
+                <details>
+                  <summary>Notifications</summary>
+                  <p>Comparison across open sections is less fluid than tabs.</p>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Ordered journey</p>
+                <h3>Stepper</h3>
+              </div>
+              <span class="pattern-tag">Sequential</span>
+            </div>
+            <p>
+              A progress pattern for multi-step tasks where sequence matters.
+            </p>
+            <p class="tradeoff">
+              Great for setup and checkout flows, but overkill when sections are
+              optional or independent.
+            </p>
+            <div class="demo">
+              <div class="stepper-demo" data-stepper>
+                <div class="stepper-demo__rail">
+                  <span class="step-dot is-active">1</span>
+                  <span class="step-line"></span>
+                  <span class="step-dot">2</span>
+                  <span class="step-line"></span>
+                  <span class="step-dot">3</span>
+                </div>
+                <div class="stepper-demo__body">
+                  <h4 data-step-title>Choose a plan</h4>
+                  <p data-step-copy>
+                    The pattern itself communicates sequence and progress.
+                  </p>
+                  <div class="stepper-demo__actions">
+                    <button type="button" class="ghost-button" data-step-direction="-1">
+                      Back
+                    </button>
+                    <button type="button" class="solid-button" data-step-direction="1">
+                      Next
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="workspace">
+        <div class="section__header" data-reveal>
+          <p class="eyebrow">Workspace & space-saving surfaces</p>
+          <h2>Sidebar, drawer, bottom sheet, command palette</h2>
+          <p>
+            These patterns borrow space from the edges or the keyboard. The
+            tradeoff is usually persistence versus reclaiming screen real estate.
+          </p>
+        </div>
+
+        <div class="pattern-grid">
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Persistent rail</p>
+                <h3>Sidebar</h3>
+              </div>
+              <span class="pattern-tag">Always present</span>
+            </div>
+            <p>
+              A permanent adjacent column for navigation, filters, or supporting
+              context.
+            </p>
+            <p class="tradeoff">
+              Strong orientation and discoverability, but it permanently costs
+              screen space.
+            </p>
+            <div class="demo">
+              <div class="layout-frame">
+                <aside class="layout-frame__sidebar">
+                  <span>Inbox</span>
+                  <span>Projects</span>
+                  <span>Archive</span>
+                </aside>
+                <div class="layout-frame__content"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Temporary side panel</p>
+                <h3>Drawer</h3>
+              </div>
+              <span class="pattern-tag">Off-canvas</span>
+            </div>
+            <p>
+              A temporary panel that slides in from the side, often for details,
+              settings, or secondary navigation.
+            </p>
+            <p class="tradeoff">
+              Saves space compared with a sidebar, but adds an extra open/close
+              step.
+            </p>
+            <div class="demo demo--center">
+              <button type="button" class="solid-button" data-open="drawer-demo">
+                Open drawer demo
+              </button>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Mobile-friendly edge panel</p>
+                <h3>Bottom sheet</h3>
+              </div>
+              <span class="pattern-tag">Thumb-friendly</span>
+            </div>
+            <p>
+              A temporary bottom-anchored surface, especially common on mobile
+              for actions and contextual choices.
+            </p>
+            <p class="tradeoff">
+              Excellent for mobile reachability, but can obscure content and feel
+              cramped if overloaded.
+            </p>
+            <div class="demo demo--center">
+              <button type="button" class="solid-button" data-open="sheet-demo">
+                Open sheet demo
+              </button>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Keyboard-first launcher</p>
+                <h3>Command palette</h3>
+              </div>
+              <span class="pattern-tag">Power-user tool</span>
+            </div>
+            <p>
+              A search-first surface for jumping to screens or triggering actions
+              quickly from the keyboard.
+            </p>
+            <p class="tradeoff">
+              Fast and compact for experts, but much less discoverable than a
+              visible nav pattern.
+            </p>
+            <div class="demo demo--center">
+              <button type="button" class="solid-button" data-open="palette-demo">
+                Open palette demo
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="choices">
+        <div class="section__header" data-reveal>
+          <p class="eyebrow">Choices & actions</p>
+          <h2>Select, dropdown menu, combobox, context menu</h2>
+          <p>
+            These all help people choose or act. The important tradeoff is
+            discoverability versus compactness, plus whether typing should be
+            part of the interaction.
+          </p>
+        </div>
+
+        <div class="pattern-grid">
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Form control</p>
+                <h3>Select</h3>
+              </div>
+              <span class="pattern-tag">Reliable</span>
+            </div>
+            <p>
+              A standard input for choosing one option from a known list.
+            </p>
+            <p class="tradeoff">
+              Accessible and predictable, but visually limited and awkward for
+              rich choices or very long lists.
+            </p>
+            <div class="demo">
+              <label class="field">
+                <span>Sort by</span>
+                <select>
+                  <option>Last updated</option>
+                  <option>Priority</option>
+                  <option>Owner</option>
+                </select>
+              </label>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Action list</p>
+                <h3>Dropdown menu</h3>
+              </div>
+              <span class="pattern-tag">Compact</span>
+            </div>
+            <p>
+              A revealed list of actions or links, typically attached to a
+              button.
+            </p>
+            <p class="tradeoff">
+              Compact for occasional actions, but hidden options are less
+              discoverable.
+            </p>
+            <div class="demo demo--center">
+              <div class="anchored-demo">
+                <button
+                  type="button"
+                  class="solid-button"
+                  data-float-toggle="dropdown-panel"
+                  aria-expanded="false"
+                >
+                  Open menu
+                </button>
+                <div class="anchored-float" id="dropdown-panel" hidden>
+                  <button type="button" class="menu-row">Duplicate</button>
+                  <button type="button" class="menu-row">Share link</button>
+                  <button type="button" class="menu-row">Archive</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Type-to-filter input</p>
+                <h3>Combobox</h3>
+              </div>
+              <span class="pattern-tag">Scales well</span>
+            </div>
+            <p>
+              An input that lets people type to filter, select, and sometimes
+              create options.
+            </p>
+            <p class="tradeoff">
+              Better than select for long lists, but much more complex to design
+              well.
+            </p>
+            <div class="demo">
+              <div class="combo-demo" data-combobox>
+                <label class="field">
+                  <span>Assign owner</span>
+                  <input
+                    type="text"
+                    id="combobox-input"
+                    placeholder="Search teammates"
+                    autocomplete="off"
+                  />
+                </label>
+                <div class="combo-results" id="combobox-results" hidden></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-reveal>
+            <div class="pattern-card__heading">
+              <div>
+                <p class="pattern-card__kind">Object-specific actions</p>
+                <h3>Context menu</h3>
+              </div>
+              <span class="pattern-tag">Low discoverability</span>
+            </div>
+            <p>
+              A menu tied to the thing under the pointer, often via right click
+              or an overflow trigger.
+            </p>
+            <p class="tradeoff">
+              Efficient for expert workflows, but easy for casual users to miss.
+            </p>
+            <div class="demo">
+              <div class="context-demo">
+                <div class="context-demo__row">
+                  <span>Quarterly_Report_v7.fig</span>
+                  <button
+                    type="button"
+                    class="icon-button"
+                    data-float-toggle="context-panel"
+                    aria-expanded="false"
+                  >
+                    ...
+                  </button>
+                </div>
+                <div class="anchored-float anchored-float--context" id="context-panel" hidden>
+                  <button type="button" class="menu-row">Rename</button>
+                  <button type="button" class="menu-row">Move</button>
+                  <button type="button" class="menu-row">Delete</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    <section class="section section-shell" id="status">
+      <div class="section__header" data-reveal>
+        <p class="eyebrow">Status & feedback</p>
+        <h2>Banner, alert, badge, helper text</h2>
+        <p>
+          These all communicate state. The key decision is scope: page-wide,
+          component-level, or tiny ambient signal.
+        </p>
+      </div>
+
+      <div class="pattern-grid">
+        <article class="pattern-card" data-reveal>
+          <div class="pattern-card__heading">
+            <div>
+              <p class="pattern-card__kind">Wide announcement</p>
+              <h3>Banner</h3>
+            </div>
+            <span class="pattern-tag">Page scope</span>
+          </div>
+          <p>
+            A broad message spanning a page or major section, used for
+            announcements or persistent notices.
+          </p>
+          <p class="tradeoff">
+            Good for shared context, but too large and blunt for tiny local
+            issues.
+          </p>
+          <div class="demo">
+            <div class="banner-demo">
+              <span>Planned maintenance on Saturday at 02:00 UTC.</span>
+              <button type="button" class="ghost-button">Read notice</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pattern-card" data-reveal>
+          <div class="pattern-card__heading">
+            <div>
+              <p class="pattern-card__kind">High-salience warning</p>
+              <h3>Alert</h3>
+            </div>
+            <span class="pattern-tag">Urgent</span>
+          </div>
+          <p>
+            A message designed to call attention to an error, risk, or blocked
+            state.
+          </p>
+          <p class="tradeoff">
+            Appropriate for important problems, but too many alerts make the
+            whole interface feel noisy.
+          </p>
+          <div class="demo">
+            <div class="alert-demo">
+              <strong>Payment failed.</strong>
+              <p>Update your billing method before March 31 to avoid interruption.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="pattern-card" data-reveal>
+          <div class="pattern-card__heading">
+            <div>
+              <p class="pattern-card__kind">Ambient marker</p>
+              <h3>Badge</h3>
+            </div>
+            <span class="pattern-tag">Tiny status</span>
+          </div>
+          <p>
+            A compact count or state chip attached to another element.
+          </p>
+          <p class="tradeoff">
+            Great for ambient signal, but too small to explain itself.
+          </p>
+          <div class="demo demo--center">
+            <div class="badge-demo">
+              <button type="button" class="mail-button">Inbox</button>
+              <span class="badge-demo__count">7</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pattern-card" data-reveal>
+          <div class="pattern-card__heading">
+            <div>
+              <p class="pattern-card__kind">Localized guidance</p>
+              <h3>Helper text</h3>
+            </div>
+            <span class="pattern-tag">Precise</span>
+          </div>
+          <p>
+            Short explanatory or validation text placed near the field it
+            affects.
+          </p>
+          <p class="tradeoff">
+            Least disruptive and most precise, but only useful when users are
+            already near that component.
+          </p>
+          <div class="demo">
+            <label class="field">
+              <span>Project slug</span>
+              <input type="text" value="spring-launch" readonly />
+              <small>Use lowercase letters, numbers, and hyphens only.</small>
+            </label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="views">
+      <div class="section__header" data-reveal>
+        <p class="eyebrow">Content views</p>
+        <h2>List, table, gallery grid, kanban board</h2>
+        <p>
+          These all present collections of items. Choose based on whether people
+          need sequence, comparison, visual browsing, or status-by-column.
+        </p>
+      </div>
+
+      <div class="pattern-grid">
+        <article class="pattern-card" data-reveal>
+          <div class="pattern-card__heading">
+            <div>
+              <p class="pattern-card__kind">Linear scan</p>
+              <h3>List</h3>
+            </div>
+            <span class="pattern-tag">Sequential</span>
+          </div>
+          <p>
+            A vertical stack of items, good when order or continuous scanning
+            matters.
+          </p>
+          <p class="tradeoff">
+            Simple and flexible, but poor for comparing the same field across
+            many rows.
+          </p>
+          <div class="demo">
+            <div class="list-demo">
+              <div class="list-row"><span>Kickoff deck</span><small>Updated 2h ago</small></div>
+              <div class="list-row"><span>Stakeholder notes</span><small>Updated 5h ago</small></div>
+              <div class="list-row"><span>Release checklist</span><small>Updated 1d ago</small></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pattern-card" data-reveal>
+          <div class="pattern-card__heading">
+            <div>
+              <p class="pattern-card__kind">Attribute comparison</p>
+              <h3>Table</h3>
+            </div>
+            <span class="pattern-tag">Dense</span>
+          </div>
+          <p>
+            A grid of rows and columns for comparing multiple attributes across
+            items.
+          </p>
+          <p class="tradeoff">
+            Best for precise comparison and density, but heavier and less
+            forgiving on small screens.
+          </p>
+          <div class="demo">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Status</th>
+                  <th>Owner</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Onboarding</td>
+                  <td>Live</td>
+                  <td>Rosa</td>
+                </tr>
+                <tr>
+                  <td>Billing</td>
+                  <td>Review</td>
+                  <td>Arun</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="pattern-card" data-reveal>
+          <div class="pattern-card__heading">
+            <div>
+              <p class="pattern-card__kind">Visual browsing</p>
+              <h3>Gallery grid</h3>
+            </div>
+            <span class="pattern-tag">Visual-first</span>
+          </div>
+          <p>
+            A matrix of visually similar items, useful when images or cover art
+            carry the meaning.
+          </p>
+          <p class="tradeoff">
+            Great for browsing visuals, but weaker than a list or table for
+            text-heavy comparison.
+          </p>
+          <div class="demo">
+            <div class="gallery-demo">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pattern-card" data-reveal>
+          <div class="pattern-card__heading">
+            <div>
+              <p class="pattern-card__kind">Status columns</p>
+              <h3>Kanban board</h3>
+            </div>
+            <span class="pattern-tag">Workflow-heavy</span>
+          </div>
+          <p>
+            A column-based layout where each column represents a stage or
+            status.
+          </p>
+          <p class="tradeoff">
+            Excellent for workflow movement, but not ideal for detailed
+            attribute comparison.
+          </p>
+          <div class="demo">
+            <div class="kanban-demo">
+              <div class="kanban-column">
+                <strong>Todo</strong>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="kanban-column">
+                <strong>Doing</strong>
+                <span></span>
+              </div>
+              <div class="kanban-column">
+                <strong>Done</strong>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    </main>
+
+    <div class="scrim" id="scrim" hidden></div>
+
+    <section class="floating-demo floating-demo--modal" id="modal-demo" hidden aria-modal="true" role="dialog">
+      <div class="floating-demo__header">
+        <div>
+          <p class="floating-demo__eyebrow">Modal demo</p>
+          <h3>Confirm archive?</h3>
+        </div>
+        <button type="button" class="icon-button" data-close aria-label="Close modal">
+          x
+        </button>
+      </div>
+      <p>
+        A modal blocks the background because the decision is meant to interrupt
+        the current flow.
+      </p>
+      <div class="floating-demo__actions">
+        <button type="button" class="ghost-button" data-close>Keep project</button>
+        <button type="button" class="solid-button" data-show-toast data-close>
+          Archive project
+        </button>
+      </div>
+    </section>
+
+    <aside class="floating-demo floating-demo--drawer" id="drawer-demo" hidden aria-label="Drawer demo">
+      <div class="floating-demo__header">
+        <div>
+          <p class="floating-demo__eyebrow">Drawer demo</p>
+          <h3>Filters</h3>
+        </div>
+        <button type="button" class="icon-button" data-close aria-label="Close drawer">
+          x
+        </button>
+      </div>
+      <label class="field">
+        <span>Owner</span>
+        <select>
+          <option>Anyone</option>
+          <option>Rosa</option>
+          <option>Arun</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Status</span>
+        <select>
+          <option>All statuses</option>
+          <option>Live</option>
+          <option>Review</option>
+        </select>
+      </label>
+      <div class="floating-demo__actions">
+        <button type="button" class="ghost-button" data-close>Cancel</button>
+        <button type="button" class="solid-button" data-show-toast data-close>
+          Apply filters
+        </button>
+      </div>
+    </aside>
+
+    <section class="floating-demo floating-demo--sheet" id="sheet-demo" hidden aria-label="Bottom sheet demo">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="floating-demo__header">
+        <div>
+          <p class="floating-demo__eyebrow">Bottom sheet demo</p>
+          <h3>Share project</h3>
+        </div>
+        <button type="button" class="icon-button" data-close aria-label="Close sheet">
+          x
+        </button>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="sheet-action">Copy link</button>
+        <button type="button" class="sheet-action">Invite teammate</button>
+        <button type="button" class="sheet-action">Export PDF</button>
+      </div>
+    </section>
+
+    <section class="floating-demo floating-demo--palette" id="palette-demo" hidden aria-label="Command palette demo">
+      <div class="floating-demo__header">
+        <div>
+          <p class="floating-demo__eyebrow">Command palette demo</p>
+          <h3>Jump or act</h3>
+        </div>
+        <button type="button" class="icon-button" data-close aria-label="Close palette">
+          x
+        </button>
+      </div>
+      <label class="field">
+        <span>Search commands</span>
+        <input type="text" id="palette-search" placeholder="Try typing 'inv' or 'dash'" />
+      </label>
+      <div class="palette-results" id="palette-results">
+        <button type="button" class="palette-row"><span>Invite teammate</span><small>Action</small></button>
+        <button type="button" class="palette-row"><span>Open dashboard</span><small>Navigation</small></button>
+        <button type="button" class="palette-row"><span>Jump to billing</span><small>Navigation</small></button>
+        <button type="button" class="palette-row"><span>New project</span><small>Action</small></button>
+      </div>
+      <p class="palette-hint">Tip: press <kbd>/</kbd> anywhere on the page to open this demo.</p>
+    </section>
+
+    <div class="toast-demo" id="toast-demo" hidden role="status" aria-live="polite">
+      Changes saved.
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
